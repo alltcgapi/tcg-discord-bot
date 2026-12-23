@@ -1,7 +1,7 @@
 # alltcgapi Discord bot
 
 A `/price` command for Discord that answers with the current Cardmarket (EUR) and TCGplayer (USD)
-prices of a card, side by side, for any of the 19 games [alltcgapi](https://alltcgapi.com) covers.
+prices of a card, side by side, for any of the 19 games [alltcgapi](https://alltcgapi.com?utm_source=github&utm_medium=owned&utm_campaign=tcg-discord-bot) covers.
 TypeScript on discord.js, about 500 lines plus the tests. Run it as is or copy it into your
 own bot.
 
@@ -17,7 +17,7 @@ Cardmarket · EUR                                TCGplayer · USD
 EN 12.50 EUR · lowest NM ask · 2026-11-18       EN Normal 14.20 USD · market · 2026-11-18
 JA 30.00 EUR · trend · 2026-11-18
 
-Nothing is converted: EUR and USD are two markets · Prices via alltcgapi.com
+EUR and USD are two markets, never one figure · Prices via alltcgapi.com
 ```
 
 The card image is the embed thumbnail.
@@ -37,7 +37,7 @@ The card image is the embed thumbnail.
 ## Three decisions
 
 1. **Two markets, two columns, no arithmetic.** Cardmarket quotes are in EUR, TCGplayer quotes in
-   USD. They are printed in two inline fields and never added, averaged or converted. The currency
+   USD. They are printed in two inline fields and never added or averaged. The currency
    on each line is the one the API returned for that row, not the field's title.
 2. **Every number carries where and when.** Each line has the language or printing, what kind of
    figure it is (lowest near mint ask, trend, market) and the date it was observed. A quote older
@@ -51,8 +51,9 @@ The card image is the embed thumbnail.
 ## Quick start
 
 1. Create the Discord application and invite the bot: [docs/create-the-discord-app.md](docs/create-the-discord-app.md).
-2. Get an alltcgapi key at [alltcgapi.com/free-api-key](https://alltcgapi.com/free-api-key): the
+2. Get an alltcgapi key at [alltcgapi.com/free-api-key](https://alltcgapi.com/free-api-key?utm_source=github&utm_medium=owned&utm_campaign=tcg-discord-bot): the
    page creates the account and shows the key once.
+   The free plan covers all 19 games. Verify your email to get 500 credits every month, up to 50 per day. No credit card is required. Commercial use is allowed under the API terms.
 3. Configure and run:
 
 ```bash
@@ -79,9 +80,10 @@ are 2. A `/price` from the autocomplete is therefore 3 credits, plus the searche
 Autocomplete fires on every keystroke, so the bot waits for two characters and remembers each typed
 prefix for a minute per game. A bot in a busy server should run on a key whose plan fits it.
 
-When the API answers 429, the user reads how many seconds to wait. When the key has used up its
-allowance or stopped working, the user is told to ask the server admin; plan details are not shown
-in the channel.
+For `RATE_LIMITED` and `CONCURRENCY_LIMIT`, the bot tells the user how many seconds to wait.
+For `QUOTA_EXCEEDED`, it directs the user to the server admin to find out when lookups can resume.
+It also directs the user to the admin when the allowance does not renew or the key stops working.
+Plan details stay with the admin.
 
 ## Layout
 
