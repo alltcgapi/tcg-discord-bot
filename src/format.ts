@@ -135,7 +135,7 @@ export function subtitle(card: Pick<Card, 'game' | 'set' | 'number' | 'rarity'>)
   return `${gameName(card.game)} · ${card.set.name} (${card.set.code}) #${card.number}${card.rarity === null ? '' : ` · ${card.rarity}`}`;
 }
 
-export const FOOTER = `Nothing is converted: EUR and USD are two markets · ${CREDIT}`;
+export const FOOTER = `EUR and USD are two markets, never one figure · ${CREDIT}`;
 
 /** The embed as Discord's API takes it. A plain object, so it is testable as data. */
 export interface Embed {

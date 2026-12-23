@@ -96,8 +96,9 @@ export function errorText(error: unknown): string {
       case 'CARD_NOT_FOUND':
         return 'That card is not in the catalogue. Start typing and pick one from the list.';
       case 'TRIAL_EXPIRED':
-      case 'QUOTA_EXCEEDED':
         return 'The bot has used up its API allowance. Tell the server admin.';
+      case 'QUOTA_EXCEEDED':
+        return 'The bot has reached its API quota. Ask the server admin when lookups can resume.';
       case 'MISSING_API_KEY':
       case 'INVALID_API_KEY':
       case 'KEY_REVOKED':
